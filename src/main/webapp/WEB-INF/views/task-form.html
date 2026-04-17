@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm công việc mới</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Thêm công việc mới</h4>
+                </div>
+
+                <div class="card-body">
+                    <form th:action="@{/tasks}" th:object="${taskItem}" method="post">
+
+                        <div class="form-group">
+                            <label class="font-weight-bold">Tên công việc:</label>
+                            <input type="text" th:field="*{title}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('title')} ? 'is-invalid' : ''"
+                                   placeholder="Nhập tên công việc" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold">Hạn hoàn thành:</label>
+                            <input type="date" th:field="*{deadline}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('deadline')} ? 'is-invalid' : ''" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold">Mức độ ưu tiên:</label>
+                            <select th:field="*{priority}"
+                                    class="form-control"
+                                    th:classappend="${#fields.hasErrors('priority')} ? 'is-invalid' : ''">
+                                <option value="">-- Chọn mức độ --</option>
+                                <option value="HIGH">HIGH (Cao)</option>
+                                <option value="MEDIUM">MEDIUM (Trung bình)</option>
+                                <option value="LOW">LOW (Thấp)</option>
+                            </select>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-success px-4">Lưu công việc</button>
+                            <a th:href="@{/tasks}" class="btn btn-secondary ml-2">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
